@@ -1,0 +1,14 @@
+# 꼬순이 VTS v2 — 기본 (없으면 처음 켤 때 자동 설치)
+customtkinter
+numpy
+sounddevice
+openai
+keyring
+mss
+Pillow
+psutil
+
+# 골라 쓰는 기능 (앱 안 [설치] 버튼으로도 설치됨)
+# faster-whisper        # 내장 Whisper 받아쓰기 (large-v3-turbo)
+# supertonic            # 내장 목소리 (CPU, 무료)
+# edge-tts soundfile    # Edge 목소리 (무료·온라인)

@@ -1,0 +1,15 @@
+# 개인 설정·방송 기록
+kkosuni_config.json
+점검용_config*.json
+logs/
+*.log
+# 받아 쓰는 것·만들어지는 것
+ollama/
+__pycache__/
+_테토/
+*.lnk
+# 사용자 설정이 찍힌 화면
+_검수_1222/
+_검수_1223/
+시험/*.png
+시험/화면*/

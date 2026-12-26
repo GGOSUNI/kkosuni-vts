@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>꼬순이 VTS 화면 시안</title>
+<style>
+/* CustomTkinter 로 그대로 만들 수 있는 것만 씀: 단색 네모·둥근 모서리·보통/굵은 글씨 */
+@font-face{font-family:NS;src:url("file:///C:/Windows/Fonts/NotoSansKR-VF.ttf");font-weight:100 900}
+:root{--bg:#1b1918;--panel:#262321;--in:#1f1d1b;--line:#3d3834;--txt:#f3eee9;--dim:#b0a69d;--pink:#ff8fb1;--blue:#8ccbf0;--red:#d93f45;--gold:#f2c14e;--ok:#6bcb8b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:820px;background:var(--bg);color:var(--txt);font:400 16px/1.45 NS,"Malgun Gothic",sans-serif;overflow:hidden}
+.pg{display:none;width:1440px;height:820px;padding:14px 16px 16px;flex-direction:column;gap:12px}
+body[data-p=live] .live,body[data-p=bad] .live,body[data-p=set] .set,body[data-p=off] .live{display:flex}
+body[data-p=off] .on:not(.seg *),body:not([data-p=off]) .off{display:none!important}body[data-p=off] .cell .dot{background:#7d746c}body[data-p=off] .cell .d,body[data-p=off] .good,body[data-p=off] .tick{display:none!important}body[data-p=off] .lv{width:0!important}body[data-p=off] .now:before{background:#57504a}body[data-p=off] .stop{background:#3a2a2b;color:#a08d8d}body[data-p=off] .cell .d.off{display:block!important}
+b,.b{font-weight:700}
+.row{display:flex;align-items:center}
+.sp{flex:1}
+.dim{color:var(--dim)} .pink{color:var(--pink)} .blue{color:var(--blue)} .gold{color:var(--gold)}
+.btn{height:38px;padding:0 18px;border-radius:8px;background:#38332f;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;white-space:nowrap}
+.line{background:transparent;border:1px solid #5a534d}
+.top{height:44px;gap:20px}
+.name{font-size:21px;font-weight:700}
+.seg{display:flex;background:var(--panel);border-radius:9px;padding:4px}
+.seg span{padding:0 24px;height:34px;display:flex;align-items:center;border-radius:7px;font-weight:700;color:var(--dim)}
+.seg .on{background:var(--txt);color:#1b1918}
+.st{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.cell{background:var(--panel);border-radius:10px;padding:10px 14px;height:68px;border:2px solid transparent}
+.cell .h{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700}
+.cell .d{font-size:15px;color:#d0c7bf;margin-top:4px;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:5px;background:var(--ok);flex:none}
+.bar{height:8px;border-radius:4px;background:#403a36;margin-top:11px;overflow:hidden}
+.bar i{display:block;height:8px;border-radius:4px;background:var(--ok)}
+.sub{font-size:14px;font-weight:400;color:#d0c7bf}.tick{position:absolute;left:40%;top:-4px;width:3px;height:16px;background:var(--txt)}
+.main{flex:1;display:flex;gap:12px;min-height:0}
+.panel{background:var(--panel);border-radius:12px;padding:18px 22px}
+.now{height:224px;display:flex;flex-direction:column;position:relative;padding-left:34px}.now:before{content:"";position:absolute;left:12px;top:18px;bottom:18px;width:7px;border-radius:4px;background:var(--pink)}
+.state{font-size:25px;font-weight:700;color:var(--pink)}
+.heard{margin-top:9px;font-size:19px}.heard .dim{color:#e2dad3}
+.say{margin-top:7px;font-size:31px;line-height:1.38;font-weight:700;word-break:keep-all}
+.hist{flex:1;min-height:0;overflow:hidden;padding:16px 22px 0}
+.hist .hr:nth-of-type(1){border-top:0}.hr{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:9px 0;border-top:1px solid var(--line);font-size:17px}
+.hr:first-of-type{border-top:0}
+.hr small{font-size:14px;display:block;margin-bottom:1px}
+.chat{width:404px;display:flex;flex-direction:column;padding:18px 18px 0;overflow:hidden}
+.c{padding:10px 12px;border-radius:9px;margin-top:8px;background:var(--in);display:flex;gap:10px;align-items:center}
+.c .t{flex:1;font-size:16px;min-width:0}.c small{font-size:14px;display:block}
+.c .go{height:34px;padding:0 13px;font-size:14px;background:transparent;border:1px solid #5a534d;color:#d0c7bf}
+.first{background:#3a3120}
+.sw{width:46px;height:26px;border-radius:13px;background:var(--pink);position:relative}.sw:after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:10px;background:#fff}
+body[data-p=bad] .chat .sw{background:#57504a}.sw.off{background:#57504a}.sw.off:after{right:23px}
+.act{height:64px;display:flex;gap:12px;align-items:stretch}
+.act .btn{height:64px;font-size:21px;border-radius:12px}
+.stop{background:var(--red);width:330px}
+.vol{flex:1;background:var(--panel);border-radius:12px;display:flex;align-items:center;gap:18px;padding:0 24px}
+.sl{flex:1;height:8px;border-radius:4px;background:#403a36;position:relative}.sl i{position:absolute;left:0;top:0;height:8px;border-radius:4px;background:#9a8f86}.sl u{position:absolute;top:-6px;width:20px;height:20px;border-radius:10px;background:var(--txt);margin-left:-10px}
+.warn{display:none;background:#a32f34;border-radius:10px;height:64px;padding:0 12px 0 20px;align-items:center;gap:16px;font-size:17px}
+body[data-p=bad] .warn{display:flex}
+body[data-p=bad] .now{height:180px}
+body[data-p=bad] .chatcell{background:#a32f34}body[data-p=bad] .chatcell .dot{background:#fff;border-radius:2px}body[data-p=bad] .chatcell .d{color:#fff}
+body[data-p=bad] .good,body:not([data-p=bad]) .badonly{display:none!important}body[data-p=bad] .d.badonly,body[data-p=bad] .say.badonly,body[data-p=bad] .heard.badonly{display:block}
+.empty{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding-bottom:40px}
+/* 설정 */
+.tabs{display:flex;gap:6px}.tabs span{height:42px;padding:0 22px;border-radius:9px;display:flex;align-items:center;font-weight:700;color:var(--dim);background:var(--panel)}.tabs .on{color:var(--txt);background:#4a3138}
+.cards{flex:1;display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:12px;min-height:0}
+.card{background:var(--panel);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column}
+.card h3{font-size:19px;margin-bottom:4px}
+.lab{font-size:15px;font-weight:700;margin-top:20px;margin-bottom:8px;display:flex;justify-content:space-between}
+.opt{display:grid;gap:6px}.opt span{height:42px;border-radius:8px;background:var(--in);display:flex;align-items:center;padding:0 14px;font-size:15px;border:2px solid transparent;gap:10px}.opt .on{border-color:var(--pink);font-weight:700}
+.h3{grid-template-columns:repeat(3,1fr)}.h3 span{justify-content:center;padding:0}
+.box{flex:1;background:var(--in);border-radius:9px;padding:14px 16px;font-size:16px;line-height:1.7;margin-top:14px}
+.help{font-size:14px;color:var(--dim);margin-top:7px}
+.mem{display:flex;align-items:center;gap:16px;background:var(--panel);border-radius:12px;height:72px;padding:0 22px}
+</style></head><body data-p="live">
+
+<div class="pg live">
+  <div class="row top"><span class="name">꼬순이</span><div class="seg"><span class="on">방송</span><span>설정</span></div><span class="sp"></span>
+    <span class="dim on" style="font-size:15px">이번 대화 84번 · CPU 41%</span><span class="row on" style="gap:8px;font-weight:700"><i class="dot"></i>켜져 있음</span><span class="btn line on">끄기</span><span class="row off" style="gap:8px;font-weight:700"><i class="dot" style="background:#7d746c"></i>꺼져 있음</span></div>
+  <div class="st">
+    <div class="cell"><div class="h"><i class="dot"></i>마이크<span class="sp"></span><span class="sub on">듣는 중</span></div><div class="bar" style="position:relative;overflow:visible"><i class="lv" style="width:52%"></i><u class="tick"></u></div></div>
+    <div class="cell chatcell"><div class="h"><i class="dot"></i>치지직 채팅<span class="sp"></span><span class="badonly" style="color:#fff">끊김</span></div><div class="d good">연결됨 · 방금 채팅 옴</div><div class="d off">켜면 연결</div><div class="d badonly">4분 전부터 못 읽는 중</div></div>
+    <div class="cell"><div class="h"><i class="dot"></i>VTube Studio</div><div class="d">연결됨 · 입 움직이는 중</div><div class="d off">켜면 연결</div></div>
+    <div class="cell"><div class="h"><i class="dot"></i>대답 AI</div><div class="d">Gemini · 잘 됨</div><div class="d off">Gemini · 켜면 확인</div></div>
+    <div class="cell"><div class="h"><i class="dot"></i>목소리<span class="sp"></span><span class="sub">Supertonic</span></div><div class="bar"><i class="lv" style="width:62%;background:var(--pink)"></i></div></div>
+  </div>
+  <div class="warn"><b>채팅이 끊겼어요</b><span>치지직에서 입장을 거절했어요. 30초마다 다시 붙어 보는 중이에요.</span><span class="sp"></span><span class="btn" style="background:#f3eee9;color:#1b1918;height:42px">지금 다시 연결</span></div>
+  <div class="main">
+    <div style="flex:1;display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="panel now">
+        <div class="state on">말하는 중</div><div class="row off" style="height:100%;gap:28px"><div style="flex:1"><div style="font-size:31px;font-weight:700">아직 꺼져 있어요</div><div style="font-size:18px;color:#d0c7bf;margin-top:8px">켜면 마이크, 채팅, VTube Studio에 차례로 붙고<br>안 붙은 게 있으면 위 칸이 빨갛게 바뀌어요.</div></div><span class="btn" style="height:92px;width:250px;font-size:25px;border-radius:14px;background:var(--pink);color:#1b1918">꼬순이 켜기</span></div>
+        <div class="heard good"><b class="gold">초코우유 · 5,000원 후원</b><span class="dim">&nbsp; 꼬순이 오늘 왜 이렇게 조용해?</span></div>
+        <div class="heard badonly"><b class="blue">나</b><span class="dim">&nbsp; 꼬순아 오늘 채팅이 왜 이렇게 조용하냐</span></div>
+        <div class="say good">초코우유님 후원 고마워요! 조용한 게 아니라 이 사람 운전 보느라 할 말을 잃은 거예요.</div>
+        <div class="say badonly">그러게. 네 드립에 다들 할 말을 잃은 거 아니야?</div>
+      </div>
+      <div class="panel hist"><b style="font-size:17px;display:block;margin-bottom:4px">지난 대화</b>
+        <div class="hr"><div><small class="blue b">나 · 1분 전</small>꼬순아 이번 판 어땠어?</div><div><small class="pink b">꼬순이</small>초반은 멋있었는데 끝은 못 본 걸로 할게.</div></div>
+        <div class="hr"><div><small class="dim b">밤샘전사 · 2분 전</small>지금 무슨 게임이에요?</div><div><small class="pink b">꼬순이 · 화면 봄</small>밤샘전사님, 탱크 게임이에요. 지금은 불타는 게임이고요.</div></div>
+        <div class="hr good"><div><small class="blue b">나 · 4분 전</small>꼬순아 물 마시고 올게</div><div><small class="pink b">꼬순이</small>다녀와. 자리는 내가 지키고 있을게.</div></div>
+      </div>
+    </div>
+    <div class="panel chat">
+      <div class="row"><b style="font-size:19px">채팅</b><span class="sp"></span><span style="font-size:15px;margin-right:10px">알아서 대꾸</span><i class="sw"></i></div>
+      <div class="good">
+        <div class="dim" style="font-size:14px;margin-top:8px">12초 뒤에 하나 골라 대꾸해요</div>
+        <div class="bar" style="margin-top:8px;margin-bottom:12px"><i style="width:52%;background:var(--txt)"></i></div>
+        <div class="c first"><div class="t"><small class="gold b">감자튀김 · 1,000원 후원 · 다음 차례</small>이걸로 연료 넣으세요</div></div>
+        <div class="c"><div class="t"><small class="dim b">구름빵</small>꼬순아 노래 한 곡만</div><span class="btn go">대꾸</span></div>
+        <div class="c"><div class="t"><small class="dim b">밤샘전사</small>방금 그거 어떻게 맞혔냐</div><span class="btn go">대꾸</span></div>
+        <div class="c"><div class="t"><small class="dim b">새벽라면</small>ㅋㅋㅋㅋㅋㅋ</div><span class="btn go">대꾸</span></div>
+        <div class="c"><div class="t"><small class="dim b">초코우유</small>아 웃겨 진짜</div><span class="btn go">대꾸</span></div>
+      </div>
+      <div class="empty off" style="padding-top:150px"><b style="font-size:17px">켜면 여기에 채팅이 보여요</b></div>
+      <div class="empty badonly" style="padding-top:110px"><b style="font-size:17px">지금은 채팅을 못 읽어요</b><div class="dim" style="font-size:15px;margin-top:6px">마이크로 부르면 대답은 그대로 해요.</div></div>
+    </div>
+  </div>
+  <div class="act"><span class="btn stop">그만해</span><span class="btn line" style="width:160px;font-size:18px">화면 봐</span>
+    <div class="vol"><b>꼬순이 소리</b><div class="sl"><i style="width:80%"></i><u style="left:80%"></u></div><b>80%</b></div></div>
+</div>
+
+<div class="pg set">
+  <div class="row top"><span class="name">꼬순이</span><div class="seg"><span>방송</span><span class="on">설정</span></div><span class="sp"></span>
+    <span class="dim" style="font-size:15px">바꾸면 바로 저장돼요</span><span class="row" style="gap:8px;font-weight:700"><i class="dot"></i>켜져 있음</span><span class="btn line">끄기</span></div>
+  <div class="tabs"><span>장치</span><span>음성 인식</span><span class="on">대화</span><span>목소리</span><span>호출어</span><span>채팅</span><span>API 입력</span><span>기록</span></div>
+  <div class="cards">
+    <div class="card"><h3>대답할 AI</h3>
+      <div class="lab">어디 것을 쓸까요</div><div class="opt h3"><span>내 PC</span><span class="on">Gemini</span><span>OpenAI</span></div>
+      <div class="lab"><span>모델</span></div>
+      <div class="row" style="gap:8px;margin-bottom:8px"><span style="flex:1;height:42px;border-radius:8px;border:1px solid #5a534d;display:flex;align-items:center;padding:0 14px;font-size:15px">gemini-3.1-flash-lite</span><span class="btn" style="height:42px">목록 읽기</span></div>
+      <div class="opt" style="height:138px"><span class="on">gemini-3.1-flash-lite</span><span>gemini-3.1-flash</span><span>gemini-3.1-pro</span></div>
+      <div class="row" style="margin-top:22px"><b style="font-size:15px">빠른 답</b><span class="sp"></span><i class="sw"></i></div><div class="help">생각을 줄이고 먼저 말해요. 지원하는 모델만 돼요.</div><span class="sp"></span><div class="help" style="border-top:1px solid var(--line);padding-top:12px">내 PC를 고르면 실행 장치·추천 모델·모델 받기가 이 아래에 나와요.</div></div>
+    <div class="card"><h3>대답하는 버릇</h3>
+      <div class="lab"><span>기억할 대화</span><span>6번</span></div><div class="sl" style="flex:none;margin:8px 10px"><i style="width:30%"></i><u style="left:30%"></u></div><div class="help">바로 앞 대화 몇 번까지 보고 대답할지</div>
+      <div class="lab" style="margin-top:28px"><span>대답 확률</span><span>100%</span></div><div class="sl" style="flex:none;margin:8px 10px"><i style="width:100%"></i><u style="left:100%"></u></div><div class="help">낮추면 가끔 못 들은 척해요</div>
+      <div class="lab" style="margin-top:28px"><span>이어 말하기</span><span>8초</span></div><div class="sl" style="flex:none;margin:8px 10px"><i style="width:27%"></i><u style="left:27%"></u></div><div class="help">대답한 뒤 이 시간 안엔 이름을 안 불러도 들어요</div><span class="sp"></span><div class="row" style="border-top:1px solid var(--line);padding-top:16px"><div><b>대화 기억</b><div class="help" style="margin-top:2px">지금 12번 주고받은 말</div></div><span class="sp"></span><span class="btn line">기억 지우기…</span></div></div>
+    <div class="card"><h3>성격과 말투</h3><div class="box dim">지금 쓰시는 성격 글이 여기에 그대로 들어갑니다.<br><br>칸이 넓어져서 긴 글도 한눈에 보고 고칠 수 있어요.</div></div>
+  </div>
+  </div>
+<script>document.body.dataset.p=location.hash.slice(1)||"live"</script></body></html>
